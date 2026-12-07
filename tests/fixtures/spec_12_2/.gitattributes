@@ -1,0 +1,3 @@
+# SPEC §12.2: preserve BOM, code page and line endings on checkout.
+*.csv -text
+a.csv whitespace=cr-at-eol

@@ -1,0 +1,4 @@
+# Windows-only build candidates. Transitive build dependencies are not locked yet.
+-r requirements-dev.txt
+-r requirements-excel.txt
+PyInstaller==6.16.0; sys_platform == "win32"
