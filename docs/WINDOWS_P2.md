@@ -8,7 +8,7 @@ P1全体は未完了。Sandboxのonedir/onefile両形式ブロック（原因未
 ## コピー元・コピー先と対象
 
 - コピー元：WSL Ubuntuの`/home/<user>/projects/csv-automation`。
-  PowerShellでは`\\wsl.localhost\Ubuntu\home\naoto\projects\csv-automation`。
+  PowerShellでは`\\wsl.localhost\Ubuntu\home\<user>\projects\csv-automation`。
   Ubuntuは今回のWSL_DISTRO_NAMEで確認済み。WSLを起動してから実行する。
 - 新規コピー先：`$env:USERPROFILE\projects\csv-automation-p2-win-<日時>-<GUID>\日本語 検証`。
   現在の利用者なら`C:\Users\<user>\projects\...`。スクリプトが実際のパスを表示する。
@@ -39,7 +39,7 @@ Windows PowerShell 5.1またはPowerShell 7を一般ユーザーで開く。全�
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$Source = '\\wsl.localhost\Ubuntu\home\naoto\projects\csv-automation'
+$Source = '\\wsl.localhost\Ubuntu\home\<user>\projects\csv-automation'
 if (-not (Test-Path -LiteralPath $Source -PathType Container)) { throw 'WSLコピー元が見つかりません' }
 $Tag = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N')
 $RunRoot = Join-Path $env:USERPROFILE ('projects\csv-automation-p2-win-' + $Tag)
